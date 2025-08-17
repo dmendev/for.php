@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<!-- saved from url=(0156)https://page.gensparksite.com/docs_agent/30156fae-7e0c-4d9a-817b-47f99bfb3bf9/c819768c-d6bb-4cd1-8268-16dcb9ec2a7c/45da19ef-2800-4b83-8252-01ffb3d9f42c.html -->
+<html lang="es" data-theme="light" style="">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estructura FOR en PHP - Guía para Principiantes</title>
+  <link rel="stylesheet" href="./index_files/pico.min.css">
+  <link href="./index_files/css2" rel="stylesheet">
+  <style>
+    body {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 32px 80px;
+      position: relative;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: #2c3e50;
+    }
+
+    .cover {
+      text-align: center;
+      padding: 60px 0;
+      border-bottom: 3px solid #3498db;
+      margin-bottom: 40px;
+    }
+
+    .cover h1 {
+      font-size: 2.8em;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .cover .subtitle {
+      font-size: 1.4em;
+      color: #7f8c8d;
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+
+    .cover .author {
+      font-size: 1.1em;
+      color: #34495e;
+      font-style: italic;
+    }
+
+    .toc {
+      background: #f8f9fa;
+      padding: 30px;
+      border-left: 5px solid #3498db;
+      margin: 30px 0;
+    }
+
+    .toc h2 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    .toc ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .toc li {
+      padding: 8px 0;
+      border-bottom: 1px dotted #bdc3c7;
+    }
+
+    .toc a {
+      text-decoration: none;
+      color: #3498db;
+      font-weight: 500;
+    }
+
+    .chapter {
+      margin: 50px 0;
+      padding: 30px 0;
+      border-top: 2px solid #ecf0f1;
+    }
+
+    .chapter h2 {
+      color: #2c3e50;
+      font-size: 2.2em;
+      margin-bottom: 25px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #3498db;
+    }
+
+    .chapter h3 {
+      color: #34495e;
+      font-size: 1.6em;
+      margin: 30px 0 20px 0;
+    }
+
+    .code-block {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 25px;
+      border-radius: 8px;
+      margin: 25px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      border-left: 5px solid #e74c3c;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .code-block .comment {
+      color: #95a5a6;
+    }
+
+    .code-block .keyword {
+      color: #e74c3c;
+      font-weight: bold;
+    }
+
+    .code-block .string {
+      color: #f39c12;
+    }
+
+    .code-block .variable {
+      color: #3498db;
+    }
+
+    .flowchart {
+      background: #ffffff;
+      border: 2px solid #bdc3c7;
+      padding: 30px;
+      margin: 30px 0;
+      text-align: center;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .flowchart-box {
+      display: inline-block;
+      padding: 15px 25px;
+      margin: 10px;
+      border: 2px solid #3498db;
+      background: #ecf0f1;
+      font-weight: 500;
+      animation: fadeInUp 1s ease-out both;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .flowchart-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+      background: #3498db;
+      color: white;
+    }
+
+    .flowchart-box.flow-step-1 {
+      animation-delay: 0.2s;
+    }
+
+    .flowchart-box.flow-step-2 {
+      animation-delay: 0.6s;
+    }
+
+    .flowchart-box.flow-step-3 {
+      animation-delay: 1.0s;
+    }
+
+    .flowchart-box.flow-step-4 {
+      animation-delay: 1.4s;
+    }
+
+    .flowchart-diamond {
+      display: inline-block;
+      padding: 15px 20px;
+      margin: 10px;
+      background: #f39c12;
+      color: white;
+      border-radius: 20px;
+      font-weight: 500;
+      font-size: 14px;
+      text-align: center;
+      animation: fadeInUp 1s ease-out 0.4s both, pulse 3s ease-in-out infinite 2s;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .flowchart-diamond:hover {
+      background: #e67e22;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(243, 156, 18, 0.5);
+    }
+
+    .flowchart-arrow {
+      font-size: 24px;
+      color: #e74c3c;
+      margin: 10px;
+      animation: fadeInUp 1s ease-out 0.8s both, arrowPulse 2s ease-in-out infinite 3s;
+      transition: all 0.3s ease;
+    }
+
+    .flowchart-arrow:hover {
+      color: #c0392b;
+      transform: scale(1.2);
+    }
+
+    /* Special animation for return arrow */
+    .return-arrow {
+      animation: fadeInUp 1s ease-out 1.2s both, arrowPulse 1.5s ease-in-out infinite 4s;
+    }
+
+    /* Flowchart Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(244, 156, 18, 0.4);
+      }
+
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 15px rgba(244, 156, 18, 0);
+      }
+    }
+
+    @keyframes arrowPulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.7;
+        transform: scale(1.1);
+      }
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 30px 0;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      border: 1px solid #bdc3c7;
+      padding: 15px;
+      text-align: left;
+    }
+
+    .comparison-table th {
+      background: #3498db;
+      color: white;
+      font-weight: 600;
+    }
+
+    .comparison-table tr:nth-child(even) {
+      background: #f8f9fa;
+    }
+
+    .exercise-box {
+      background: #e8f5e8;
+      border: 2px solid #27ae60;
+      padding: 25px;
+      margin: 25px 0;
+      border-radius: 8px;
+    }
+
+    .exercise-box h4 {
+      color: #27ae60;
+      margin-bottom: 15px;
+    }
+
+    .tip-box {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 8px;
+    }
+
+    .tip-box h4 {
+      color: #856404;
+      margin-bottom: 10px;
+    }
+
+    .warning-box {
+      background: #f8d7da;
+      border: 2px solid #dc3545;
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 8px;
+    }
+
+    .warning-box h4 {
+      color: #721c24;
+      margin-bottom: 10px;
+    }
+
+    .highlight {
+      background: #fff3cd;
+      padding: 3px 6px;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+
+    .output-box {
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      padding: 15px;
+      margin: 15px 0;
+      font-family: 'Courier New', monospace;
+      border-radius: 5px;
+    }
+
+    .solution-button {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin: 15px 0;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+      text-align: left;
+    }
+
+    .solution-button:hover {
+      background: #2980b9;
+    }
+
+    .solution-button:active {
+      background: #21618c;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1199px) and (min-width: 768px) {
+      body {
+        max-width: 90%;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        max-width: 95%;
+        padding: 20px 16px;
+      }
+    }
+  </style>
+  <script>
+    function toggleSolution(id) {
+      const solution = document.getElementById(id);
+      if (solution.style.display === 'none' || solution.style.display === '') {
+        solution.style.display = 'block';
+      } else {
+        solution.style.display = 'none';
+      }
+    }
+  </script>
+</head>
+
+<body style="">
+  <div class="cover">
+    <h1 style="font-size: 14px; text-align: right"><strong>Programación Fullstack ITI 2025 - Prof. Diego Méndez</strong></h1>
+    <h1>Estructura FOR en PHP</h1>
+  </div>
+
+  <div class="toc">
+    <h2>📚 Tabla de Contenidos</h2>
+    <ul>
+      <li><a href="#introduccion">1.
+          Introducción a los Bucles FOR</a></li>
+      <li><a href="#sintaxis">2. Sintaxis y
+          Funcionamiento del FOR</a></li>
+      <li><a href="#ejemplos">3. Ejemplos
+          Básicos y Prácticos</a></li>
+      <li><a href="#comparacion">4. FOR vs
+          WHILE: Comparación</a></li>
+      <li><a href="#casos-avanzados">5.
+          Casos de Uso Avanzados (incluye FOREACH)</a></li>
+      <li><a href="#ejercicios">6.
+          Ejercicios Prácticos</a></li>
+      <li><a href="#buenas-practicas">7.
+          Consejos y Buenas Prácticas</a></li>
+      <li><a href="#resumen">8. Resumen y
+          Conclusiones</a></li>
+    </ul>
+  </div>
+
+  <div class="chapter" id="introduccion">
+    <h2>🚀 1. Los Bucles FOR</h2>
+
+    <h3>¿Qué es la estructura FOR?</h3>
+    <p>
+      La estructura <span class="highlight">FOR</span> es un bucle que nos permite repetir código un número específico de veces.
+      Es ideal cuando sabemos exactamente cuántas iteraciones necesitamos realizar.
+    </p>
+
+    <h3>¿Cuándo usar FOR?</h3>
+    <ul>
+      <li>Cuando conoces el número exacto de repeticiones</li>
+      <li>Para recorrer rangos numéricos</li>
+      <li>Para procesar elementos de arrays con índices numéricos</li>
+      <li>Para crear patrones o secuencias</li>
+    </ul>
+
+    <div class="tip-box">
+      <h4>💡 Ventajas del bucle FOR</h4>
+      <ul>
+        <li>Control preciso sobre el número de iteraciones</li>
+        <li>Contador automático integrado</li>
+        <li>Sintaxis compacta y clara</li>
+        <li>Ideal para operaciones matemáticas y conteos</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chapter" id="sintaxis">
+    <h2>⚙️ 2. Sintaxis y Funcionamiento</h2>
+
+    <h3>Componentes del FOR</h3>
+    <p>El bucle FOR tiene cuatro partes principales:</p>
+    <div class="code-block"> <span class="keyword">for</span> (inicialización; condición; incremento) {
+      <span class="comment">// Cuerpo: El código que se repite</span>
+      }
+    </div>
+
+    <div class="tip-box">
+      <h4>🔧 1. Inicialización</h4>
+      <p>Se ejecuta <strong>una sola vez al inicio</strong>. Aquí defines y asignas el valor inicial a la variable contador.</p>
+    </div>
+
+    <div class="warning-box">
+      <h4>⚖️ 2. Condición</h4>
+      <p>Se evalúa <strong>antes de cada iteración</strong>. Si es verdadera, ejecuta el código. Si es falsa, sale del bucle.</p>
+    </div>
+
+    <div class="exercise-box">
+      <h4>📈 3. Incremento</h4>
+      <p>Se ejecuta <strong>después de cada iteración</strong>. Aquí modificas la variable de control.</p>
+    </div>
+
+    <div class="tip-box">
+      <h4>🎯 4. Cuerpo</h4>
+      <p>El código que se repite en cada iteración.</p>
+    </div>
+
+    <h3>Diagrama de flujo del FOR</h3>
+    <div class="flowchart">
+      <div class="flowchart-box flow-step-1">1. INICIALIZACIÓN</div>
+      <div class="flowchart-arrow">↓</div>
+      <div class="flowchart-diamond">
+        ¿Condición verdadera?
+      </div>
+      <div style="display: flex; justify-content: space-around; margin: 20px 0">
+        <div style="text-align: center">
+          <div>SÍ</div>
+          <div class="flowchart-arrow">↓</div>
+          <div class="flowchart-box flow-step-2">3. EJECUTAR CÓDIGO</div>
+          <div class="flowchart-arrow">↓</div>
+          <div class="flowchart-box flow-step-3">4. INCREMENTO</div>
+          <div class="flowchart-arrow return-arrow">↑ (Volver al paso 2)</div>
+        </div>
+        <div style="text-align: center">
+          <div>NO</div>
+          <div class="flowchart-arrow">↓</div>
+          <div class="flowchart-box flow-step-4">5. SALIR DEL BUCLE</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Ejemplo simple explicado paso a paso</h3>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 1; <span class="variable">$i</span> &lt;= 5; <span class="variable">$i</span>++) {
+      <span class="keyword">echo</span> <span class="string">"Iteración número: "</span> . <span class="variable">$i</span> . <span class="string">"\n"</span>;
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <div class="output-box">
+      <strong>Salida:</strong><br>
+      Iteración número: 1<br>
+      Iteración número: 2<br>
+      Iteración número: 3<br>
+      Iteración número: 4<br>
+      Iteración número: 5
+    </div>
+
+    <h3>Variaciones de Inicialización</h3>
+
+    <h4>Comenzar desde diferentes valores:</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="comment">// Comenzar desde 0</span>
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 0; <span class="variable">$i</span> &lt; 5; <span class="variable">$i</span>++) {
+      <span class="keyword">echo</span> <span class="string">"Número: "</span> . <span class="variable">$i</span> . <span class="string">"\n"</span>;
+      }
+      <span class="comment">// Salida: 0, 1, 2, 3, 4</span>
+
+      <span class="comment">// Comenzar desde 10</span>
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 10; <span class="variable">$i</span> &lt;= 15; <span class="variable">$i</span>++) {
+      <span class="keyword">echo</span> <span class="string">"Número: "</span> . <span class="variable">$i</span> . <span class="string">"\n"</span>;
+      }
+      <span class="comment">// Salida: 10, 11, 12, 13, 14, 15</span>
+
+      <span class="comment">// Comenzar desde un número negativo</span>
+      <span class="keyword">for</span> (<span class="variable">$i</span> = -3; <span class="variable">$i</span> &lt;= 3; <span class="variable">$i</span>++) {
+      <span class="keyword">echo</span> <span class="string">"Número: "</span> . <span class="variable">$i</span> . <span class="string">"\n"</span>;
+      }
+      <span class="comment">// Salida: -3, -2, -1, 0, 1, 2, 3</span>
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h3>Diferentes Tipos de Incremento</h3>
+
+    <h4>Incremento básico (+1):</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 1; <span class="variable">$i</span> &lt;= 10; <span class="variable">$i</span>++) {
+      <span class="keyword">echo</span> <span class="variable">$i</span> . <span class="string">" "</span>;
+      }
+      <span class="comment">// Salida: 1 2 3 4 5 6 7 8 9 10</span>
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h4>Incremento por pasos mayores:</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="comment">// De 2 en 2</span>
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 0; <span class="variable">$i</span> &lt;= 20; <span class="variable">$i</span> += 2) {
+      <span class="keyword">echo</span> <span class="variable">$i</span> . <span class="string">" "</span>;
+      }
+      <span class="comment">// Salida: 0 2 4 6 8 10 12 14 16 18 20</span>
+
+      <span class="comment">// De 5 en 5</span>
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 5; <span class="variable">$i</span> &lt;= 50; <span class="variable">$i</span> += 5) {
+      <span class="keyword">echo</span> <span class="variable">$i</span> . <span class="string">" "</span>;
+      }
+      <span class="comment">// Salida: 5 10 15 20 25 30 35 40 45 50</span>
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h4>Decremento (contar hacia atrás):</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 10; <span class="variable">$i</span> &gt;= 1; <span class="variable">$i</span>--) {
+      <span class="keyword">echo</span> <span class="variable">$i</span> . <span class="string">" "</span>;
+      }
+      <span class="comment">// Salida: 10 9 8 7 6 5 4 3 2 1</span>
+
+      <span class="comment">// Decremento de 2 en 2</span>
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 20; <span class="variable">$i</span> &gt;= 0; <span class="variable">$i</span> -= 2) {
+      <span class="keyword">echo</span> <span class="variable">$i</span> . <span class="string">" "</span>;
+      }
+      <span class="comment">// Salida: 20 18 16 14 12 10 8 6 4 2 0</span>
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h4>Incremento con multiplicación:</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 1; <span class="variable">$i</span> &lt;= 100; <span class="variable">$i</span> *= 2) {
+      <span class="keyword">echo</span> <span class="variable">$i</span> . <span class="string">" "</span>;
+      }
+      <span class="comment">// Salida: 1 2 4 8 16 32 64</span>
+      <span class="keyword">?&gt;</span>
+    </div>
+  </div>
+
+  <div class="chapter" id="ejemplos">
+    <h2>💻 3. Ejemplos Prácticos</h2>
+
+    <h3>Ejemplo 1: Factorial</h3>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="variable">$numero</span> = 5;
+      <span class="variable">$factorial</span> = 1;
+
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 1; <span class="variable">$i</span> &lt;= <span class="variable">$numero</span>; <span class="variable">$i</span>++) {
+      <span class="variable">$factorial</span> *= <span class="variable">$i</span>;
+      }
+
+      <span class="keyword">echo</span> <span class="string">"El factorial de "</span> . <span class="variable">$numero</span> . <span class="string">" es: "</span> . <span
+        class="variable">$factorial</span>;
+      <span class="comment">// Resultado: 120 (5! = 5 × 4 × 3 × 2 × 1)</span>
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h3>Ejemplo 2: Números pares e impares</h3>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="keyword">echo</span> <span class="string">"Números pares del 1 al 20:\n"</span>;
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 1; <span class="variable">$i</span> &lt;= 20; <span class="variable">$i</span>++) {
+      <span class="keyword">if</span> (<span class="variable">$i</span> % 2 == 0) {
+      <span class="keyword">echo</span> <span class="variable">$i</span> . <span class="string">" "</span>;
+      }
+      }
+
+      <span class="keyword">echo</span> <span class="string">"\n\nNúmeros impares del 1 al 20:\n"</span>;
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 1; <span class="variable">$i</span> &lt;= 20; <span class="variable">$i</span>++) {
+      <span class="keyword">if</span> (<span class="variable">$i</span> % 2 != 0) {
+      <span class="keyword">echo</span> <span class="variable">$i</span> . <span class="string">" "</span>;
+      }
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h3>FOR con Arrays</h3>
+
+    <h4>Recorrer array con índices numéricos:</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="variable">$frutas</span> = ["manzana", "banana", "naranja", "uva", "pera"];
+
+      <span class="keyword">echo</span> <span class="string">"Lista de frutas:\n"</span>;
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 0; <span class="variable">$i</span> &lt; <span class="keyword">count</span>(<span class="variable">$frutas</span>); <span
+        class="variable">$i</span>++) {
+      <span class="keyword">echo</span> (<span class="variable">$i</span> + 1) . <span class="string">". "</span> . <span class="variable">$frutas</span>[<span class="variable">$i</span>] . <span
+        class="string">"\n"</span>;
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <div class="output-box">
+      <strong>Salida:</strong><br>
+      Lista de frutas:<br>
+      1. manzana<br>
+      2. banana<br>
+      3. naranja<br>
+      4. uva<br>
+      5. pera
+    </div>
+
+    <h4>Procesar elementos de array:</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="variable">$numeros</span> = [2, 4, 6, 8, 10];
+      <span class="variable">$suma</span> = 0;
+
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 0; <span class="variable">$i</span> &lt; <span class="keyword">count</span>(<span class="variable">$numeros</span>); <span
+        class="variable">$i</span>++) {
+      <span class="variable">$suma</span> += <span class="variable">$numeros</span>[<span class="variable">$i</span>];
+      <span class="keyword">echo</span> <span class="string">"Número: "</span> . <span class="variable">$numeros</span>[<span class="variable">$i</span>] . <span class="string">" - Suma acumulada:
+        "</span> . <span class="variable">$suma</span> . <span class="string">"\n"</span>;
+      }
+
+      <span class="keyword">echo</span> <span class="string">"Suma total: "</span> . <span class="variable">$suma</span>;
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h4>Modificar elementos de array:</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="variable">$precios</span> = [10.50, 25.00, 15.75, 30.25];
+      <span class="variable">$descuento</span> = 0.10; <span class="comment">// 10%</span>
+
+      <span class="keyword">echo</span> <span class="string">"Precios originales vs. con descuento:\n"</span>;
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 0; <span class="variable">$i</span> &lt; <span class="keyword">count</span>(<span class="variable">$precios</span>); <span
+        class="variable">$i</span>++) {
+      <span class="variable">$precio_original</span> = <span class="variable">$precios</span>[<span class="variable">$i</span>];
+      <span class="variable">$precios</span>[<span class="variable">$i</span>] = <span class="variable">$precio_original</span> * (1 - <span class="variable">$descuento</span>);
+      <span class="keyword">echo</span> <span class="string">"Producto "</span> . (<span class="variable">$i</span> + 1) . <span class="string">": $"</span> .
+      <span class="keyword">number_format</span>(<span class="variable">$precio_original</span>, 2) .
+      <span class="string">" → $"</span> . <span class="keyword">number_format</span>(<span class="variable">$precios</span>[<span class="variable">$i</span>], 2) . <span class="string">"\n"</span>;
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+  </div>
+
+  <div class="chapter" id="comparacion">
+    <h2>⚖️ 4. FOR vs WHILE: Comparación</h2>
+
+    <h3>Tabla comparativa detallada</h3>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Aspecto</th>
+          <th>FOR</th>
+          <th>WHILE</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Propósito principal</strong></td>
+          <td>Repetir N veces conocidas</td>
+          <td>Repetir mientras condición sea cierta</td>
+        </tr>
+        <tr>
+          <td><strong>Componentes</strong></td>
+          <td>Inicialización, condición, incremento</td>
+          <td>Solo condición</td>
+        </tr>
+        <tr>
+          <td><strong>Sintaxis</strong></td>
+          <td>for($i=0; $i&lt;10; $i++) { ... }</td>
+          <td>while (condición) { ... }</td>
+        </tr>
+        <tr>
+          <td><strong>Gestión del contador</strong></td>
+          <td>Automática e integrada</td>
+          <td>Manual (usuario debe hacerlo)</td>
+        </tr>
+        <tr>
+          <td><strong>Riesgo de bucle infinito</strong></td>
+          <td>Bajo (incremento automático)</td>
+          <td>Medio (si olvidas modificar variable)</td>
+        </tr>
+        <tr>
+          <td><strong>Legibilidad para conteos</strong></td>
+          <td>Excelente</td>
+          <td>Buena</td>
+        </tr>
+        <tr>
+          <td><strong>Flexibilidad</strong></td>
+          <td>Media</td>
+          <td>Alta</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chapter" id="casos-avanzados">
+    <h2>🚀 5. Casos de Uso Avanzados</h2>
+
+    <h3>FOR Anidados (Bucles dentro de bucles)</h3>
+
+    <h4>Ejemplo 1: Tabla de multiplicar completa</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="keyword">echo</span> <span class="string">"TABLAS DE MULTIPLICAR DEL 1 AL 5:\n\n"</span>;
+
+      <span class="keyword">for</span> (<span class="variable">$tabla</span> = 1; <span class="variable">$tabla</span> &lt;= 5; <span class="variable">$tabla</span>++) {
+      <span class="keyword">echo</span> <span class="string">"Tabla del "</span> . <span class="variable">$tabla</span> . <span class="string">":\n"</span>;
+
+      <span class="keyword">for</span> (<span class="variable">$multiplicador</span> = 1; <span class="variable">$multiplicador</span> &lt;= 10; <span class="variable">$multiplicador</span>++) {
+      <span class="variable">$resultado</span> = <span class="variable">$tabla</span> * <span class="variable">$multiplicador</span>;
+      <span class="keyword">echo</span> <span class="variable">$tabla</span> . <span class="string">" x "</span> . <span class="variable">$multiplicador</span> . <span class="string">" = "</span> .
+      <span class="variable">$resultado</span> . <span class="string">"\n"</span>;
+      }
+      <span class="keyword">echo</span> <span class="string">"\n"</span>; <span class="comment">// Línea en blanco entre tablas</span>
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h4>Ejemplo 2: Matriz de números</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="variable">$filas</span> = 5;
+      <span class="variable">$columnas</span> = 5;
+
+      <span class="keyword">echo</span> <span class="string">"Matriz "</span> . <span class="variable">$filas</span> . <span class="string">" x "</span> . <span class="variable">$columnas</span> .
+      <span class="string">":\n"</span>;
+
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 1; <span class="variable">$i</span> &lt;= <span class="variable">$filas</span>; <span class="variable">$i</span>++) {
+      <span class="keyword">for</span> (<span class="variable">$j</span> = 1; <span class="variable">$j</span> &lt;= <span class="variable">$columnas</span>; <span class="variable">$j</span>++) {
+      <span class="variable">$valor</span> = <span class="variable">$i</span> * <span class="variable">$j</span>;
+      <span class="keyword">echo</span> <span class="keyword">sprintf</span>(<span class="string">"%4d"</span>, <span class="variable">$valor</span>); <span class="comment">// Formato de 4
+        espacios</span>
+      }
+      <span class="keyword">echo</span> <span class="string">"\n"</span>;
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h4>Ejemplo 3: Patrón de asteriscos</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="variable">$altura</span> = 5;
+
+      <span class="keyword">echo</span> <span class="string">"Triángulo de asteriscos:\n"</span>;
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 1; <span class="variable">$i</span> &lt;= <span class="variable">$altura</span>; <span class="variable">$i</span>++) {
+      <span class="keyword">for</span> (<span class="variable">$j</span> = 1; <span class="variable">$j</span> &lt;= <span class="variable">$i</span>; <span class="variable">$j</span>++) {
+      <span class="keyword">echo</span> <span class="string">"* "</span>;
+      }
+      <span class="keyword">echo</span> <span class="string">"\n"</span>;
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <div class="output-box">
+      <strong>Salida del patrón:</strong><br>
+      Triángulo de asteriscos:<br>
+      *<br>
+      * *<br>
+      * * *<br>
+      * * * *<br>
+      * * * * *
+    </div>
+
+    <h3>Control de Flujo: BREAK y CONTINUE</h3>
+
+    <h4>BREAK - Salir del bucle:</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="keyword">echo</span> <span class="string">"Buscando el primer múltiplo de 7 mayor que 50:\n"</span>;
+
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 51; <span class="variable">$i</span> &lt;= 100; <span class="variable">$i</span>++) {
+      <span class="keyword">if</span> (<span class="variable">$i</span> % 7 == 0) {
+      <span class="keyword">echo</span> <span class="string">"Encontrado: "</span> . <span class="variable">$i</span> . <span class="string">"\n"</span>;
+      <span class="keyword">break</span>; <span class="comment">// Sale del bucle</span>
+      }
+      <span class="keyword">echo</span> <span class="string">"Probando: "</span> . <span class="variable">$i</span> . <span class="string">"\n"</span>;
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h4>CONTINUE - Saltar a la siguiente iteración:</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 1; <span class="variable">$i</span> &lt;= 10; <span class="variable">$i</span>++) {
+      <span class="keyword">if</span> (<span class="variable">$i</span> % 3 == 0) {
+      <span class="keyword">continue</span>; <span class="comment">// Salta esta iteración</span>
+      }
+      <span class="keyword">echo</span> <span class="variable">$i</span> . <span class="string">" "</span>;
+      }
+      <span class="comment">// Salida: 1 2 4 5 7 8 10</span>
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h3>FOREACH - Recorriendo Arrays de Forma Elegante</h3>
+    <p>
+      El bucle <span class="highlight">FOREACH</span> es una variante especializada del FOR diseñada específicamente
+      para recorrer arrays y objetos. Es más simple y elegante que el FOR tradicional cuando trabajamos con colecciones de datos.
+    </p>
+
+    <h4>¿Por qué usar FOREACH?</h4>
+    <ul>
+      <li>Más simple: No necesitas manejar índices manualmente</li>
+      <li>Más seguro: No hay riesgo de desbordamiento de arrays</li>
+      <li>Más legible: El código es más claro y expresivo</li>
+      <li>Más flexible: Funciona con arrays asociativos y objetos</li>
+      <li>Más eficiente: Optimizado para recorrer colecciones</li>
+    </ul>
+
+    <h4>Sintaxis básica del FOREACH:</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="comment">// Sintaxis para valores únicamente</span>
+      <span class="keyword">foreach</span> (<span class="variable">$array</span> <span class="keyword">as</span> <span class="variable">$valor</span>) {
+      <span class="comment">// Procesar cada valor</span>
+      }
+
+      <span class="comment">// Sintaxis para clave y valor</span>
+      <span class="keyword">foreach</span> (<span class="variable">$array</span> <span class="keyword">as</span> <span class="variable">$clave</span> =&gt; <span class="variable">$valor</span>) {
+      <span class="comment">// Procesar cada clave y valor</span>
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h4>Ejemplo: FOREACH con arrays indexados</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="variable">$colores</span> = ["rojo", "verde", "azul", "amarillo"];
+
+      <span class="keyword">echo</span> <span class="string">"Lista de colores:\n"</span>;
+      <span class="keyword">foreach</span> (<span class="variable">$colores</span> <span class="keyword">as</span> <span class="variable">$color</span>) {
+      <span class="keyword">echo</span> <span class="string">"- "</span> . <span class="variable">$color</span> . <span class="string">"\n"</span>;
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h4>Ejemplo: FOREACH con arrays asociativos</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="variable">$persona</span> = [
+      "nombre" =&gt; "Juan",
+      "edad" =&gt; 30,
+      "ciudad" =&gt; "Montevideo",
+      "profesion" =&gt; "Desarrollador"
+      ];
+
+      <span class="keyword">echo</span> <span class="string">"Información personal:\n"</span>;
+      <span class="keyword">foreach</span> (<span class="variable">$persona</span> <span class="keyword">as</span> <span class="variable">$campo</span> =&gt; <span class="variable">$valor</span>) {
+      <span class="keyword">echo</span> <span class="keyword">ucfirst</span>(<span class="variable">$campo</span>) . <span class="string">": "</span> . <span class="variable">$valor</span> . <span
+        class="string">"\n"</span>;
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <h4>FOREACH vs FOR - Comparación práctica</h4>
+    <div class="code-block"> <span class="keyword">&lt;?php</span>
+      <span class="variable">$frutas</span> = ["manzana", "banana", "naranja", "uva"];
+
+      <span class="keyword">echo</span> <span class="string">"Con FOR:\n"</span>;
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 0; <span class="variable">$i</span> &lt; <span class="keyword">count</span>(<span class="variable">$frutas</span>); <span
+        class="variable">$i</span>++) {
+      <span class="keyword">echo</span> <span class="string">"Posición "</span> . <span class="variable">$i</span> . <span class="string">": "</span> . <span class="variable">$frutas</span>[<span
+        class="variable">$i</span>] . <span class="string">"\n"</span>;
+      }
+
+      <span class="keyword">echo</span> <span class="string">"\nCon FOREACH:\n"</span>;
+      <span class="keyword">foreach</span> (<span class="variable">$frutas</span> <span class="keyword">as</span> <span class="variable">$indice</span> =&gt; <span class="variable">$fruta</span>) {
+      <span class="keyword">echo</span> <span class="string">"Posición "</span> . <span class="variable">$indice</span> . <span class="string">": "</span> . <span class="variable">$fruta</span> .
+      <span class="string">"\n"</span>;
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+  </div>
+
+  <div class="chapter" id="ejercicios">
+    <h2>💪 6. Ejercicios Prácticos</h2>
+
+    <div class="exercise-box">
+      <h4>🏋️ Ejercicio 1: Serie de Fibonacci</h4>
+      <p><strong>Objetivo:</strong> Generar los primeros 15 números de la serie de Fibonacci usando FOR.</p>
+      <p><strong>Requisitos:</strong></p>
+      <ul>
+        <li>La serie comienza: 0, 1, 1, 2, 3, 5, 8, 13...</li>
+        <li>Cada número es la suma de los dos anteriores</li>
+        <li>Mostrar los primeros 15 números</li>
+      </ul>
+    </div>
+
+    <button class="solution-button" onclick="toggleSolution(&#39;solution1&#39;)">👁️ Ver Solución del Ejercicio 1</button>
+    <div class="code-block" id="solution1" style="display: none;"> <span class="keyword">&lt;?php</span>
+      <span class="variable">$n</span> = 15;
+      <span class="variable">$a</span> = 0;
+      <span class="variable">$b</span> = 1;
+
+      <span class="keyword">echo</span> <span class="string">"Serie de Fibonacci (primeros "</span> . <span class="variable">$n</span> . <span class="string">" números):\n"</span>;
+
+      <span class="keyword">for</span> (<span class="variable">$i</span> = 0; <span class="variable">$i</span> &lt; <span class="variable">$n</span>; <span class="variable">$i</span>++) {
+      <span class="keyword">echo</span> <span class="variable">$a</span> . <span class="string">" "</span>;
+      <span class="variable">$siguiente</span> = <span class="variable">$a</span> + <span class="variable">$b</span>;
+      <span class="variable">$a</span> = <span class="variable">$b</span>;
+      <span class="variable">$b</span> = <span class="variable">$siguiente</span>;
+      }
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <div class="exercise-box">
+      <h4>🏋️ Ejercicio 2: Calculadora de factorial</h4>
+      <p><strong>Objetivo:</strong> Calcular el factorial de un número usando FOR.</p>
+      <p><strong>Requisitos:</strong></p>
+      <ul>
+        <li>Pedir un número (simula con variable $n = 5)</li>
+        <li>Calcular n! = n × (n-1) × (n-2) × ... × 1</li>
+        <li>Mostrar el proceso paso a paso</li>
+        <li>Mostrar el resultado final</li>
+      </ul>
+    </div>
+
+    <button class="solution-button" onclick="toggleSolution(&#39;solution2&#39;)">👁️ Ver Solución del Ejercicio 2</button>
+    <div class="code-block" id="solution2" style="display: none;"> <span class="keyword">&lt;?php</span>
+      <span class="variable">$n</span> = 5; <span class="variable">$factorial</span> = 1;
+
+      <span class="keyword">echo</span> <span class="string">"🧮 Calculando "</span> .
+      <span class="variable">$n</span> . <span class="string">"! (factorial)\n"</span>;
+      <span class="keyword">echo</span> <span class="string">"=======================\n"</span>;
+
+      <span class="keyword">if</span> (<span class="variable">$n</span> == 0 || <span class="variable">$n</span> == 1)
+      { <span class="keyword">echo</span> <span class="variable">$n</span> .
+      <span class="string">"! = 1 (por definición)\n"</span>; } <span class="keyword">else</span> {
+      <span class="keyword">echo</span> <span class="variable">$n</span> . <span class="string">"! = "</span>;
+
+      <span class="keyword">for</span> (<span class="variable">$i</span> = <span class="variable">$n</span>;
+      <span class="variable">$i</span> &gt;= 1; <span class="variable">$i</span>--) { <span class="keyword">echo</span>
+      <span class="variable">$i</span>; <span class="variable">$factorial</span> *= <span class="variable">$i</span>;
+
+      <span class="keyword">if</span> (<span class="variable">$i</span> &gt; 1) { <span class="keyword">echo</span>
+      <span class="string">" × "</span>; } }
+
+      <span class="keyword">echo</span> <span class="string">" = "</span> . <span class="variable">$factorial</span> .
+      <span class="string">"\n"</span>; }
+
+      <span class="keyword">echo</span> <span class="string">"\n✅ Resultado: "</span> .
+      <span class="variable">$n</span> . <span class="string">"! = "</span> .
+      <span class="variable">$factorial</span> . <span class="string">"\n"</span>;
+      <span class="keyword">?&gt;</span>
+    </div>
+
+    <div class="exercise-box">
+      <h4>🏋️ Ejercicio 3: Números primos hasta N</h4>
+      <p><strong>Objetivo:</strong> Encontrar todos los números primos desde 2 hasta N usando FOR anidados.</p>
+      <p><strong>Requisitos:</strong></p>
+      <ul>
+        <li>Usar N = 20 como límite</li>
+        <li>Un número primo solo es divisible por 1 y por sí mismo</li>
+        <li>Mostrar cada primo encontrado</li>
+        <li>Contar total de primos encontrados</li>
+      </ul>
+    </div>
+
+    <button class="solution-button" onclick="toggleSolution(&#39;solution3&#39;)">👁️ Ver Solución del Ejercicio 3</button>
+    <div class="code-block" id="solution3" style="display: none;"> <span class="keyword">&lt;?php</span>
+      <span class="variable">$N</span> = 20;
+      <span class="variable">$contadorPrimos</span> = 0;
+
+      <span class="keyword">echo</span> <span class="string">"Números primos hasta "</span> . <span class="variable">$N</span> . <span class="string">":\n"</span>;
+
+      <span class="keyword">for</span> (<span class="variable">$num</span> = 2; <span class="variable">$num</span> &lt;= <span class="variable">$N</span>; <span class="variable">$num</span>++) {
+      <span class="variable">$esPrimo</span> = <span class="keyword">true</span>;
+      <span class="keyword">for</span> (<span class="variable">$div</span> = 2; <span class="variable">$div</span> &lt; <span class="variable">$num</span>; <span class="variable">$div</span>++) {
+      <span class="keyword">if</span> (<span class="variable">$num</span> % <span class="variable">$div</span> == 0) {
+      <span class="variable">$esPrimo</span> = <span class="keyword">false</span>;
+      <span class="keyword">break</span>;
+      }
+      }
+      <span class="keyword">if</span> (<span class="variable">$esPrimo</span>) {
+      <span class="keyword">echo</span> <span class="variable">$num</span> . <span class="string">"\n"</span>;
+      <span class="variable">$contadorPrimos</span>++;
+      }
+      }
+      <span class="keyword">echo</span> <span class="string">"Total de números primos: "</span> . <span class="variable">$contadorPrimos</span> . <span class="string">"\n"</span>;
+      <span class="keyword">?&gt;</span>
+    </div>
+  </div>
+
+  <div class="chapter" id="buenas-practicas">
+    <h2>🛠️ 7. Consejos y Buenas Prácticas</h2>
+
+    <h3>Optimización y legibilidad</h3>
+    <ul>
+      <li><strong>Evita cálculos repetidos:</strong> Guarda resultados como <code>count()</code> en variables fuera del bucle.</li>
+      <li><strong>Usa nombres claros:</strong> Variables como <code>$i</code>, <code>$j</code> son comunes, pero para casos complejos usa nombres descriptivos.</li>
+      <li><strong>Evita bucles infinitos:</strong> Siempre asegúrate que la condición de salida se pueda cumplir.</li>
+      <li><strong>Prefiere <code>foreach</code> para arrays:</strong> Es más seguro y legible.</li>
+      <li><strong>Comenta tu código:</strong> Explica la lógica especialmente en bucles anidados o complejos.</li>
+    </ul>
+
+    <h3>Ejemplo de optimización</h3>
+    <div class="warning-box">
+      <h4>⚠️ Evita llamar count() dentro del bucle</h4>
+      <div class="code-block">
+        <span class="keyword">&lt;?php</span>
+        <span class="comment">// MALO: count() se ejecuta en cada iteración</span>
+        <span class="keyword">for</span> (<span class="variable">$i</span> = 0; <span class="variable">$i</span> &lt; <span class="keyword">count</span>(<span class="variable">$array</span>); <span
+          class="variable">$i</span>++) {
+        <span class="comment">// procesamiento...</span>
+        }
+
+        <span class="comment">// BUENO: count() se ejecuta una sola vez</span>
+        <span class="variable">$tamano</span> = <span class="keyword">count</span>(<span class="variable">$array</span>);
+        <span class="keyword">for</span> (<span class="variable">$i</span> = 0; <span class="variable">$i</span> &lt; <span class="variable">$tamano</span>; <span class="variable">$i</span>++) {
+        <span class="comment">// procesamiento...</span>
+        }
+        <span class="keyword">?&gt;</span>
+      </div>
+    </div>
+
+    <h3>Uso adecuado de BREAK y CONTINUE</h3>
+    <ul>
+      <li><strong>BREAK:</strong> Útil para salir anticipadamente de un bucle cuando se cumple una condición.</li>
+      <li><strong>CONTINUE:</strong> Salta la iteración actual y continúa con la siguiente, ideal para omitir casos específicos.</li>
+      <li><strong>Evita abusar:</strong> Usar demasiado puede complicar la legibilidad y mantenimiento.</li>
+    </ul>
+  </div>
+
+  <div class="chapter" id="resumen">
+    <h2>📌 8. Resumen y Conclusiones</h2>
+
+    <ul>
+      <li>El bucle <span class="highlight">FOR</span> es ideal para repetir código un número conocido de veces.</li>
+      <li>Su sintaxis compacta agrupa inicialización, condición e incremento en una sola línea.</li>
+      <li>Los bucles anidados permiten trabajar con estructuras complejas como matrices y patrones.</li>
+      <li>El uso de <code>break</code> y <code>continue</code> facilita el control del flujo dentro de los bucles.</li>
+      <li>Para recorrer arrays, <code>foreach</code> es más legible y seguro que <code>for</code>.</li>
+      <li>La optimización del código y buenas prácticas mejoran la legibilidad y rendimiento.</li>
+      <li>Practicar con ejercicios ayuda a dominar la estructura FOR y sus variantes.</li>
+    </ul>
+  </div>
+
+</body>
+
+</html>
